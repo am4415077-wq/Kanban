@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanban Board | Task Manager</title>
+    <link rel="shortcut icon" href="images/vite.svg" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="fixed-top p-3">
+      <div
+        class="container-fluid d-flex justify-content-between align-items-center text-white"
+      >
+        <div class="logo d-flex align-items-center gap-2">
+          <i class="fa-solid fa-table-columns fa-lg"></i>
+          <h1 class="fs-5 m-0 fw-bolder">Kanban</h1>
+        </div>
+        <div class="add-item">
+          <span class="fa-stack fa-lg">
+            <i class="fa-solid fa-square fa-stack-2x"></i>
+            <i class="fa-solid fa-plus fa-stack-1x fa-xs text-white"></i>
+          </span>
+        </div>
+      </div>
+    </nav>
+
+    <section>
+      <div class="container-fluid">
+        <div class="row g-4 py-4">
+          <!-- To Do Column -->
+          <div class="col-md-4">
+            <div class="task-card h-100 rounded-4 bg-white p-3">
+              <div class="task-header d-flex align-items-center gap-2 mb-3">
+                <div
+                  class="task-icon rounded-3 d-flex justify-content-center align-items-center todo-icon"
+                >
+                  <i class="fa-solid fa-clipboard-list"></i>
+                </div>
+                <div>
+                  <h2 class="task-title fw-bold fs-6 m-0">To Do</h2>
+                  <span class="fw-semibold fs-12px text-slate-400"
+                    ><span class="todo-tasks-count">0</span> tasks</span
+                  >
+                </div>
+              </div>
+              <div id="tasks-todo" class="d-flex flex-column gap-3">
+                <div
+                  class="empty-state text-slate-400 py-5 d-flex flex-column align-items-center justify-content-center"
+                >
+                  <i
+                    class="fa-regular fa-folder-open empty-icon opacity-50 fa-3x mb-2"
+                  ></i>
+                  <div class="small">No tasks yet</div>
+                  <div class="fs-12px mt-1">Click + to add one</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- In Progress Column -->
+          <div class="col-md-4">
+            <div class="task-card h-100 rounded-4 bg-white p-3">
+              <div class="task-header d-flex align-items-center gap-2 mb-3">
+                <div
+                  class="task-icon rounded-3 d-flex justify-content-center align-items-center progress-icon"
+                >
+                  <i class="fa-solid fa-spinner"></i>
+                </div>
+                <div>
+                  <h2 class="task-title fw-bold fs-6 m-0">In Progress</h2>
+                  <span class="fw-semibold fs-12px text-slate-400"
+                    ><span class="inprogress-tasks-count">0</span> tasks</span
+                  >
+                </div>
+              </div>
+              <div id="tasks-in-progress" class="d-flex flex-column gap-3">
+                <div
+                  class="empty-state text-slate-400 py-5 d-flex flex-column align-items-center justify-content-center"
+                >
+                  <i
+                    class="fa-regular fa-folder-open empty-icon opacity-50 fa-3x mb-2"
+                  ></i>
+                  <div class="small">No tasks yet</div>
+                  <div class="fs-12px mt-1">Click + to add one</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Completed Column -->
+          <div class="col-md-4">
+            <div class="task-card h-100 rounded-4 bg-white p-3">
+              <div class="task-header d-flex align-items-center gap-2 mb-3">
+                <div
+                  class="task-icon rounded-3 d-flex justify-content-center align-items-center completed-icon"
+                >
+                  <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                  <h2 class="task-title fw-bold fs-6 m-0">Completed</h2>
+                  <span class="fw-semibold fs-12px text-slate-400"
+                    ><span class="completed-tasks-count">0</span> tasks</span
+                  >
+                </div>
+              </div>
+              <div id="tasks-completed" class="d-flex flex-column gap-3">
+                <div
+                  class="empty-state text-slate-400 py-5 d-flex flex-column align-items-center justify-content-center"
+                >
+                  <i
+                    class="fa-regular fa-folder-open empty-icon opacity-50 fa-3x mb-2"
+                  ></i>
+                  <div class="small">No tasks yet</div>
+                  <div class="fs-12px mt-1">Click + to add one</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <p class="text-center text-slate-400 m-0">
+        Made with <i class="animation fa-solid fa-heart text-rose-500"></i> by
+        Ahmed Mohamed
+      </p>
+    </footer>
+
+    <!-- Modal Content -->
+    <section>
+      <div
+        id="modal-overlay"
+        class="d-none position-fixed start-0 end-0 top-0 bottom-0 d-flex justify-content-center align-items-center"
+      >
+        <div class="container-fluid">
+          <div class="bg-white rounded-4">
+            <div
+              class="p-3 modal-head d-flex justify-content-between align-items-center"
+            >
+              <h2 class="mb-0 fw-semibold fs-5 text-slate-800">
+                Create New Task
+              </h2>
+              <button
+                id="close-modal-btn"
+                class="text-slate-400 rounded-3 border-0 bg-white"
+              >
+                <i class="fa-solid fa-xmark fa-xs"></i>
+              </button>
+            </div>
+            <div class="p-3">
+              <label
+                for="task-title"
+                class="form-label mb-2 small text-slate-700 fw-medium"
+                ><i class="fa-solid fa-heading text-slate-400"></i> Task Title
+                <span class="text-red-500">*</span></label
+              >
+              <input
+                placeholder="What needs to be done?"
+                type="text"
+                name="title"
+                id="task-title"
+                class="form-control py10-px16"
+              />
+              <p id="title-error" class="mt-1 text-red-500 fs-12px d-none"></p>
+              <div class="d-flex align-content-center gap-3 my-3">
+                <div>
+                  <label
+                    for="task-priority"
+                    class="form-label mb-2 small text-slate-700 fw-medium"
+                    ><i class="fa-solid fa-flag text-slate-400"></i>
+                    Priority</label
+                  >
+                  <select
+                    name="priority"
+                    id="task-priority"
+                    class="form-select py10-px16"
+                  >
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    for="task-due-date"
+                    class="form-label mb-2 small text-slate-700 fw-medium"
+                    ><i class="fa-regular fa-calendar text-slate-400"></i> Due
+                    Date</label
+                  >
+                  <input
+                    type="date"
+                    name="dueDate"
+                    id="task-due-date"
+                    class="form-control py10-px16"
+                  />
+                  <p id="date-error" class="mt-1 text-red-500 fs-12px d-none">
+                    Due date cannot be in the past
+                  </p>
+                </div>
+              </div>
+              <div class="my-3">
+                <label
+                  for="task-description"
+                  class="form-label mb-2 small text-slate-700 fw-medium"
+                  ><i class="fa-solid fa-align-left text-slate-400"></i>
+                  Description</label
+                >
+                <textarea
+                  maxlength="500"
+                  id="task-description"
+                  rows="3"
+                  placeholder="Add more details about this task..."
+                  class="form-control"
+                ></textarea>
+                <div
+                  class="d-flex justify-content-between align-content-center mt-1"
+                >
+                  <p
+                    id="description-error"
+                    class="text-red-500 fs-12px d-none mb-0"
+                  ></p>
+                  <p
+                    id="char-count"
+                    class="text-slate-400 fs-12px ms-auto mb-0"
+                  >
+                    0/500
+                  </p>
+                </div>
+              </div>
+              <div class="d-flex gap-3 fs-6">
+                <button
+                  id="cancel-btn"
+                  class="text-slate-700 fw-medium py10-px16 bg-slate-100 rounded-3 fs-6 border-0 w-100"
+                >
+                  Cancel
+                </button>
+                <button
+                  id="add-task-btn"
+                  class="text-white fw-medium py10-px16 rounded-3 bg-indigo-600 fs-6 border-0 w-100"
+                >
+                  <i class="fa-solid fa-plus"></i> Add Task
+                </button>
+                <button
+                  id="add-edit-btn"
+                  class="d-none text-white fw-medium py10-px16 rounded-3 bg-indigo-600 fs-6 border-0 w-100"
+                >
+                  <i class="fa-solid fa-save"></i> Save Changes
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
